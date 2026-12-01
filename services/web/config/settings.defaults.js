@@ -1087,6 +1087,7 @@ module.exports = {
     'server-ce-scripts',
     'user-activate',
     'sandboxed-compiles',
+    'track-changes',
   ],
   viewIncludes: {},
 
