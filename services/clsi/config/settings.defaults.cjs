@@ -151,7 +151,11 @@ if ((process.env.DOCKER_RUNNER || process.env.SANDBOXED_COMPILES) === 'true') {
         CLSI: 1,
       },
       socketPath: '/var/run/docker.sock',
-      user: process.env.TEXLIVE_IMAGE_USER || 'tex',
+      user: process.env.TEXLIVE_IMAGE_USER || process.env.DOCKER_USER || 'tex',
+      maxContainerAge: parseInt(
+        process.env.SANDBOXED_COMPILES_CONTAINER_TIMEOUT || '3600000',
+        10
+      ),
     },
     optimiseInDocker: true,
     expireProjectAfterIdleMs: 24 * 60 * 60 * 1000,
@@ -232,6 +236,19 @@ if ((process.env.DOCKER_RUNNER || process.env.SANDBOXED_COMPILES) === 'true') {
     } catch (error) {
       console.error(error, 'could not apply allowed images setting')
       process.exit(1)
+    }
+  } else {
+    const catalogImages = Object.entries(process.env)
+      .filter(
+        ([key, value]) =>
+          key.startsWith('TEX_LIVE_SANDBOX_COMPILE__') &&
+          key.endsWith('__IMAGE') &&
+          Boolean(value)
+      )
+      .map(([, image]) => image)
+
+    if (catalogImages.length > 0) {
+      module.exports.clsi.docker.allowedImages = catalogImages
     }
   }
 

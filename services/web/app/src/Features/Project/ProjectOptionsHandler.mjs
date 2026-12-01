@@ -46,6 +46,9 @@ const ProjectOptionsHandler = {
     if (!isAllowed) {
       throw new OError('invalid imageName', { imageName })
     }
+    if (isAllowed.fullImage) {
+      return isAllowed.fullImage
+    }
     return settings.imageRoot + '/' + imageName
   },
 
