@@ -1,3 +1,8 @@
+## LCPU fork
+
+This fork is maintained by [LCPU](https://github.com/lcpu-club) and tracks current
+upstream Overleaf Community Edition with selected feature ports.
+
 <h1 align="center">
   <br>
   <a href="https://www.overleaf.com"><img src="doc/logo.png" alt="Overleaf" width="300"></a>
